@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>DataPilot AI · 本地数据分析</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,"></head>
+<body><aside>
+<div class="logo"><span><svg viewBox="0 0 32 32" fill="none"><path d="M4 17 28 4 18 29 14 19 4 17Z" fill="white"/><path d="M14 19 28 4 17 23Z" fill="#a59eff"/></svg></span>DataPilot <b>AI</b></div>
+<div class="caption">WORKSPACE</div><nav id="nav"></nav>
+<div class="caption extra">DATA SOURCE</div><div id="source"></div>
+<button class="import" id="pick">＋ &nbsp;导入新数据</button>
+<input type="file" id="file" hidden accept=".csv,.xlsx">
+<div class="foot"><div><i id="led"></i> <strong>Qwen3</strong> &nbsp; 0.6B</div><small id="status">正在连接本地服务</small></div></aside>
+<main><header><div id="crumb"></div><button id="print" class="btn">导出 PDF</button></header>
+<section id="page"></section></main>
+<div role="status" id="toast" hidden></div>
+<script src="/app.js"></script></body></html>

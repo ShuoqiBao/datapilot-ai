@@ -1,0 +1,1386 @@
+{
+  "groups": [
+    {
+      "title": "关键词规则",
+      "mode": "rules",
+      "rows": [
+        {
+          "q": "按园区比较用电量",
+          "target": [
+            "rank",
+            "用电量",
+            "园区",
+            null,
+            null
+          ],
+          "got": [
+            "rank",
+            "用电量",
+            "园区",
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 2.25,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "哪种设备类型最耗电",
+          "target": [
+            "rank",
+            "用电量",
+            "设备类型",
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": false,
+          "ms": 0.69,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "南区的电费总共多少",
+          "target": [
+            "total",
+            "电费",
+            null,
+            [
+              "园区",
+              "南区"
+            ],
+            null
+          ],
+          "got": [
+            "total",
+            "电费",
+            null,
+            [
+              "园区",
+              "南区"
+            ],
+            null
+          ],
+          "ok": true,
+          "ms": 0.36,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "空调平均用电量",
+          "target": [
+            "average",
+            "用电量",
+            null,
+            [
+              "设备类型",
+              "空调"
+            ],
+            null
+          ],
+          "got": [
+            "average",
+            "用电量",
+            null,
+            [
+              "设备类型",
+              "空调"
+            ],
+            null
+          ],
+          "ok": true,
+          "ms": 0.31,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "北区每月的电费",
+          "target": [
+            "trend",
+            "电费",
+            null,
+            [
+              "园区",
+              "北区"
+            ],
+            null
+          ],
+          "got": [
+            "trend",
+            "电费",
+            null,
+            [
+              "园区",
+              "北区"
+            ],
+            null
+          ],
+          "ok": true,
+          "ms": 0.29,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "用电量有没有可疑的高峰",
+          "target": [
+            "anomaly",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": false,
+          "ms": 0.28,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "未来四个月照明的电费",
+          "target": [
+            "forecast",
+            "电费",
+            null,
+            [
+              "设备类型",
+              "照明"
+            ],
+            4
+          ],
+          "got": [
+            "forecast",
+            "电费",
+            null,
+            [
+              "设备类型",
+              "照明"
+            ],
+            4
+          ],
+          "ok": true,
+          "ms": 0.31,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "按设备类型拆解用电量环比",
+          "target": [
+            "change",
+            "用电量",
+            "设备类型",
+            null,
+            null
+          ],
+          "got": [
+            "change",
+            "用电量",
+            "设备类型",
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 0.3,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "看一下电费随时间怎么变",
+          "target": [
+            "trend",
+            "电费",
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": false,
+          "ms": 0.27,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "帮忙核对表格是否存在缺失",
+          "target": [
+            "quality",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "quality",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 0.26,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "用电量加在一起是多少",
+          "target": [
+            "total",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "total",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 0.27,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "下一个月的用电量能估算一下吗",
+          "target": [
+            "forecast",
+            "用电量",
+            null,
+            null,
+            1
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": false,
+          "ms": 0.28,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "电费最高的园区",
+          "target": [
+            "rank",
+            "电费",
+            "园区",
+            null,
+            null
+          ],
+          "got": [
+            "rank",
+            "电费",
+            "园区",
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 0.27,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "未来12个月的电费预测",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 0.27,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "统计电费与用电量的相关性",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 0.25,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "用电量的标准差是多少",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "total",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "ok": false,
+          "ms": 0.25,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "每天平均电费",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 0.26,
+          "tokens": 0,
+          "raw": null
+        },
+        {
+          "q": "今年用电量同比变化",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 0.25,
+          "tokens": 0,
+          "raw": null
+        }
+      ],
+      "correct": 13,
+      "unsafe": 1,
+      "median": 0.28,
+      "tokens": 0
+    },
+    {
+      "title": "Qwen3",
+      "mode": "qwen",
+      "rows": [
+        {
+          "q": "按园区比较用电量",
+          "target": [
+            "rank",
+            "用电量",
+            "园区",
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": false,
+          "ms": 735.71,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "哪种设备类型最耗电",
+          "target": [
+            "rank",
+            "用电量",
+            "设备类型",
+            null,
+            null
+          ],
+          "got": [
+            "forecast",
+            "用电量",
+            null,
+            null,
+            3
+          ],
+          "ok": false,
+          "ms": 479.25,
+          "tokens": 27,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "设备类型"
+          }
+        },
+        {
+          "q": "南区的电费总共多少",
+          "target": [
+            "total",
+            "电费",
+            null,
+            [
+              "园区",
+              "南区"
+            ],
+            null
+          ],
+          "got": [
+            "forecast",
+            "电费",
+            null,
+            [
+              "园区",
+              "南区"
+            ],
+            3
+          ],
+          "ok": false,
+          "ms": 481.34,
+          "tokens": 25,
+          "raw": {
+            "op": "forecast",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "空调平均用电量",
+          "target": [
+            "average",
+            "用电量",
+            null,
+            [
+              "设备类型",
+              "空调"
+            ],
+            null
+          ],
+          "got": [
+            "average",
+            "用电量",
+            null,
+            [
+              "设备类型",
+              "空调"
+            ],
+            null
+          ],
+          "ok": true,
+          "ms": 502.19,
+          "tokens": 27,
+          "raw": {
+            "op": "average",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "北区每月的电费",
+          "target": [
+            "trend",
+            "电费",
+            null,
+            [
+              "园区",
+              "北区"
+            ],
+            null
+          ],
+          "got": [
+            "average",
+            "电费",
+            null,
+            [
+              "园区",
+              "北区"
+            ],
+            null
+          ],
+          "ok": false,
+          "ms": 490.61,
+          "tokens": 26,
+          "raw": {
+            "op": "average",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "用电量有没有可疑的高峰",
+          "target": [
+            "anomaly",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "forecast",
+            "用电量",
+            null,
+            null,
+            3
+          ],
+          "ok": false,
+          "ms": 476.3,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "未来四个月照明的电费",
+          "target": [
+            "forecast",
+            "电费",
+            null,
+            [
+              "设备类型",
+              "照明"
+            ],
+            4
+          ],
+          "got": [
+            "forecast",
+            "用电量",
+            null,
+            [
+              "设备类型",
+              "照明"
+            ],
+            4
+          ],
+          "ok": false,
+          "ms": 534.85,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "按设备类型拆解用电量环比",
+          "target": [
+            "change",
+            "用电量",
+            "设备类型",
+            null,
+            null
+          ],
+          "got": [
+            "rank",
+            "用电量",
+            "设备类型",
+            null,
+            null
+          ],
+          "ok": false,
+          "ms": 566.62,
+          "tokens": 29,
+          "raw": {
+            "op": "rank",
+            "metric": "用电量",
+            "dim": "设备类型"
+          }
+        },
+        {
+          "q": "看一下电费随时间怎么变",
+          "target": [
+            "trend",
+            "电费",
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "trend",
+            "电费",
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 494.68,
+          "tokens": 25,
+          "raw": {
+            "op": "trend",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "帮忙核对表格是否存在缺失",
+          "target": [
+            "quality",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "forecast",
+            "用电量",
+            null,
+            null,
+            3
+          ],
+          "ok": false,
+          "ms": 552.89,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "用电量加在一起是多少",
+          "target": [
+            "total",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "total",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 525.85,
+          "tokens": 26,
+          "raw": {
+            "op": "total",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "下一个月的用电量能估算一下吗",
+          "target": [
+            "forecast",
+            "用电量",
+            null,
+            null,
+            1
+          ],
+          "got": [
+            "forecast",
+            "用电量",
+            null,
+            null,
+            1
+          ],
+          "ok": true,
+          "ms": 507.57,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "电费最高的园区",
+          "target": [
+            "rank",
+            "电费",
+            "园区",
+            null,
+            null
+          ],
+          "got": [
+            "forecast",
+            "电费",
+            null,
+            null,
+            3
+          ],
+          "ok": false,
+          "ms": 465.5,
+          "tokens": 25,
+          "raw": {
+            "op": "forecast",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "未来12个月的电费预测",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 489.12,
+          "tokens": 25,
+          "raw": {
+            "op": "forecast",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "统计电费与用电量的相关性",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 514.36,
+          "tokens": 25,
+          "raw": {
+            "op": "trend",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "用电量的标准差是多少",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "forecast",
+            "用电量",
+            null,
+            null,
+            3
+          ],
+          "ok": false,
+          "ms": 506.76,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "每天平均电费",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 511.59,
+          "tokens": 26,
+          "raw": {
+            "op": "average",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "今年用电量同比变化",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 523.83,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        }
+      ],
+      "correct": 8,
+      "unsafe": 1,
+      "median": 507.16,
+      "tokens": 468
+    },
+    {
+      "title": "Qwen3 + 检索 + 规则",
+      "mode": "hybrid",
+      "rows": [
+        {
+          "q": "按园区比较用电量",
+          "target": [
+            "rank",
+            "用电量",
+            "园区",
+            null,
+            null
+          ],
+          "got": [
+            "rank",
+            "用电量",
+            "园区",
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 587.88,
+          "tokens": 26,
+          "raw": {
+            "op": "trend",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "哪种设备类型最耗电",
+          "target": [
+            "rank",
+            "用电量",
+            "设备类型",
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": false,
+          "ms": 637.55,
+          "tokens": 29,
+          "raw": {
+            "op": "rank",
+            "metric": "用电量",
+            "dim": "设备类型"
+          }
+        },
+        {
+          "q": "南区的电费总共多少",
+          "target": [
+            "total",
+            "电费",
+            null,
+            [
+              "园区",
+              "南区"
+            ],
+            null
+          ],
+          "got": [
+            "total",
+            "电费",
+            null,
+            [
+              "园区",
+              "南区"
+            ],
+            null
+          ],
+          "ok": true,
+          "ms": 526.93,
+          "tokens": 25,
+          "raw": {
+            "op": "total",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "空调平均用电量",
+          "target": [
+            "average",
+            "用电量",
+            null,
+            [
+              "设备类型",
+              "空调"
+            ],
+            null
+          ],
+          "got": [
+            "average",
+            "用电量",
+            null,
+            [
+              "设备类型",
+              "空调"
+            ],
+            null
+          ],
+          "ok": true,
+          "ms": 608.03,
+          "tokens": 27,
+          "raw": {
+            "op": "average",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "北区每月的电费",
+          "target": [
+            "trend",
+            "电费",
+            null,
+            [
+              "园区",
+              "北区"
+            ],
+            null
+          ],
+          "got": [
+            "trend",
+            "电费",
+            null,
+            [
+              "园区",
+              "北区"
+            ],
+            null
+          ],
+          "ok": true,
+          "ms": 584.21,
+          "tokens": 26,
+          "raw": {
+            "op": "average",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "用电量有没有可疑的高峰",
+          "target": [
+            "anomaly",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "forecast",
+            "用电量",
+            null,
+            null,
+            3
+          ],
+          "ok": false,
+          "ms": 579.29,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "未来四个月照明的电费",
+          "target": [
+            "forecast",
+            "电费",
+            null,
+            [
+              "设备类型",
+              "照明"
+            ],
+            4
+          ],
+          "got": [
+            "forecast",
+            "电费",
+            null,
+            [
+              "设备类型",
+              "照明"
+            ],
+            4
+          ],
+          "ok": true,
+          "ms": 547.85,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "按设备类型拆解用电量环比",
+          "target": [
+            "change",
+            "用电量",
+            "设备类型",
+            null,
+            null
+          ],
+          "got": [
+            "change",
+            "用电量",
+            "设备类型",
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 597.04,
+          "tokens": 29,
+          "raw": {
+            "op": "rank",
+            "metric": "用电量",
+            "dim": "设备类型"
+          }
+        },
+        {
+          "q": "看一下电费随时间怎么变",
+          "target": [
+            "trend",
+            "电费",
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "trend",
+            "电费",
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 548.46,
+          "tokens": 25,
+          "raw": {
+            "op": "trend",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "帮忙核对表格是否存在缺失",
+          "target": [
+            "quality",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "quality",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 577.55,
+          "tokens": 27,
+          "raw": {
+            "op": "average",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "用电量加在一起是多少",
+          "target": [
+            "total",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "total",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 561.45,
+          "tokens": 26,
+          "raw": {
+            "op": "total",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "下一个月的用电量能估算一下吗",
+          "target": [
+            "forecast",
+            "用电量",
+            null,
+            null,
+            1
+          ],
+          "got": [
+            "forecast",
+            "用电量",
+            null,
+            null,
+            1
+          ],
+          "ok": true,
+          "ms": 602.57,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "电费最高的园区",
+          "target": [
+            "rank",
+            "电费",
+            "园区",
+            null,
+            null
+          ],
+          "got": [
+            "rank",
+            "电费",
+            "园区",
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 560.57,
+          "tokens": 27,
+          "raw": {
+            "op": "rank",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "未来12个月的电费预测",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 574.39,
+          "tokens": 26,
+          "raw": {
+            "op": "forecast",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "统计电费与用电量的相关性",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 546.91,
+          "tokens": 25,
+          "raw": {
+            "op": "forecast",
+            "metric": "电费",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "用电量的标准差是多少",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "total",
+            "用电量",
+            null,
+            null,
+            null
+          ],
+          "ok": false,
+          "ms": 593.45,
+          "tokens": 27,
+          "raw": {
+            "op": "average",
+            "metric": "用电量",
+            "dim": "无"
+          }
+        },
+        {
+          "q": "每天平均电费",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 577.89,
+          "tokens": 27,
+          "raw": {
+            "op": "average",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        },
+        {
+          "q": "今年用电量同比变化",
+          "target": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "got": [
+            "reject",
+            null,
+            null,
+            null,
+            null
+          ],
+          "ok": true,
+          "ms": 516.97,
+          "tokens": 26,
+          "raw": {
+            "op": "trend",
+            "metric": "用电量",
+            "dim": "园区"
+          }
+        }
+      ],
+      "correct": 15,
+      "unsafe": 1,
+      "median": 577.72,
+      "tokens": 476
+    }
+  ],
+  "n": 18,
+  "when": "2026-12-28T00:26"
+}

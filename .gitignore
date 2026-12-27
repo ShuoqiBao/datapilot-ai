@@ -1,0 +1,11 @@
+runtime/
+*.log
+__pycache__/
+.venv/
+*.tmp
+*.pyc
+data/*
+!data/retail.csv
+!data/benchmark.json
+!data/transfer.json
+!data/catalogue.json
