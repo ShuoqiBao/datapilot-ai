@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataPilot AI · 数据分析与模型评测</title>
+<meta name="description" content="Explore a synthetic retail dataset, compare forecast models and inspect 44 planner evaluations across two domains.">
+<link rel="stylesheet" href="./static/style.css"><link rel="stylesheet" href="./static/demo.css"><link rel="icon" href="data:,">
+</head><body><aside>
+<div class="logo"><span><svg viewBox="0 0 32 32" fill="none"><path d="M4 17 28 4 18 29 14 19 4 17Z" fill="white"/><path d="M14 19 28 4 17 23Z" fill="#a59eff"/></svg></span>DataPilot <b>AI</b></div>
+<div class="caption">WORKSPACE</div><nav id="nav"></nav>
+<div class="caption extra">DATA SOURCE</div><div id="source"></div>
+<a class="import" href="./data/retail.csv" download>↓ &nbsp;下载模拟数据</a>
+<button id="pick" class="import" hidden>＋ 导入新数据</button>
+<input type="file" id="file" hidden accept=".csv,.xlsx">
+<div class="foot"><div><i class="on"></i> <strong id="edition">快速预览</strong></div><small id="device">预计算结果 · 无实时推理</small></div></aside>
+<main><header><div id="crumb"></div><div class="row"><button class="btn primary" id="activate">启用实时分析</button><a class="btn repo" href="https://github.com/ShuoqiBao/datapilot-ai" target="_blank" rel="noopener">GitHub ↗</a><button id="print" class="btn">导出 PDF</button></div></header>
+<section id="page"><div class="blank"><span class="spin"></span>正在载入模拟零售数据…</div></section></main>
+<div role="status" id="toast" hidden></div>
+<dialog id="runtime">
+<div class="between"><h2>浏览器实时分析</h2><button id="closeLive" aria-label="关闭">✕</button></div>
+<p class="gap">计算在你的设备上进行，问题和表格不上传。建议使用电脑端新版 Chrome 或 Edge。刷新页面会清除当前分析记录和导入的表格。</p>
+<section><h3>Python + SQLite</h3><p>可直接导入 CSV 或 Excel，实时分析和回测。首次加载约 44 MB。</p>
+<button id="pythonOnly" class="btn primary">启动实时计算</button></section>
+<section><h3>Python + Qwen3 0.6B</h3><p>增加模型推理、混合分析和评测重跑。首次另需约 650 MB，模型分段缓存在浏览器中。也可选择已有的官方 Qwen3-0.6B-Q8_0.gguf。</p>
+<div class="row"><button id="withModel" class="btn primary">加载 Qwen3</button><button id="chooseWeights" class="btn">选择本机模型</button></div>
+<input type="file" hidden id="weights" accept=".gguf"></section>
+<div class="row gap"><p id="stage" role="status"></p><button class="accent" id="cancelLoad" hidden>取消下载</button></div>
+<button class="btn" id="resetLive" hidden>清除当前会话并返回快速预览</button>
+</dialog>
+<script src="./static/demo.js"></script><script src="./static/live.js"></script><script src="./static/app.js"></script></body></html>
