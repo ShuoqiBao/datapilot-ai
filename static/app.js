@@ -1,5 +1,6 @@
 'use strict'
-const site=window.publicDemo
+let site=window.publicDemo
+const live=window.liveEngine
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const num=(n,d=2)=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:d})
 const compact=n=>Math.abs(n)>=10000?num(n/10000)+' 万':num(n)
@@ -27,6 +28,7 @@ let db,tab=0,busy=false,mode='hybrid',current,historyList=[],previous,bench,filt
 function notify(s){clearTimeout(timer);$('#toast').hidden=false;$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').hidden=true,4600)}
 async function api(key,body,headers={}){
  if(site)return site.api(key,body)
+ if(live)return live.api(key,body)
  const r=await fetch('/api/'+key,body===undefined?{}:{method:'POST',headers:{'X-Local':'1',...headers},body:body instanceof File?body:JSON.stringify(body)})
  const data=await r.json()
  if(!r.ok)throw Error(data.error||'请求失败')
@@ -55,14 +57,21 @@ function suggestions(){
 }
 function work(){
  $('#page').innerHTML=`<h2 class="summary">DataPilot AI · ${site?'公开演示报告':'本地分析报告'}</h2><div class="lead"><h1>分析工作台</h1><button data-tab="1">${badge(db.demo?'模拟零售数据':db.name)}</button><small>${db.info.range?.join(' — ')||''}</small></div>
- ${site?'<p class="demo-note">公开演示使用浏览器规则匹配预计算结果。可输入问题或组合下方选项。<a href="https://github.com/ShuoqiBao/datapilot-ai#local-setup" target="_blank" rel="noopener">本地版支持 Qwen3 和表格导入 ↗</a></p>':''}
+ ${site?'<p class="demo-note">快速预览使用预计算结果。<button id="goLive" class="accent">启用实时分析 ↗</button> 即可导入表格或运行 Qwen3。</p>':live?'<p class="demo-note">计算在当前浏览器内完成。<button class="accent" id="importLive">导入 CSV / Excel ↗</button></p>':''}
  <div class="prompt"><form><span class="accent">${icon(5,23)}</span><input id="q" autocomplete="off" required maxlength="240" aria-label="分析问题" placeholder="${previous?.metric?'继续提问，例如「换成'+esc(db.info.metrics.find(x=>x!==previous.metric)||previous.metric)+'呢」':'输入问题，或选择下方示例'}">
  <select id="mode" aria-label="分析方式">${[['hybrid','混合分析 · Qwen3'],['qwen','Qwen3 基线'],['rules','关键词规则']].map(([k,n])=>`<option value="${k}" ${mode===k?'selected':''}>${n}</option>`).join('')}</select><button class="send" aria-label="运行分析">${icon(6,21)}</button></form></div>
  <div class="chips">${suggestions().map(([i,q])=>`<button data-q="${esc(q)}">${icon(i,14)}${esc(q)}</button>`).join('')}</div>
  <div id="result"></div>`
  $('form').onsubmit=e=>{e.preventDefault();ask($('#q').value.trim())}
  $('#mode').onchange=e=>mode=e.target.value
- if(site){$('#mode').remove();site.tools()}
+ if(site){$('#mode').remove();site.tools();$('#goLive').onclick=live.open}
+ else if(live){
+  $('#importLive').onclick=()=>$('#file').click()
+  if(!live.ready){
+    $('#mode').options[0].textContent='检索 + 规则'
+    $('#mode').options[1].disabled=true
+  }
+ }
  render()
 }
 async function ask(q,chosenMode=mode){
@@ -165,7 +174,7 @@ function overview(){
  <div class="card"><h2 class="sectionTitle">字段识别</h2>${table(['字段名','类型','缺失数','范围或示例'],i.fields.map(c=>tr([esc(c),badge(c===i.time?'月份':i.metrics.includes(c)?'数值':i.dims.includes(c)?'可分组':'其他'),i.nulls[c],esc(c===i.time?i.range.join(' — '):i.dims.includes(c)?i.values[c].slice(0,5).join('、'):'—')])))}<p class="gap">日期统一到月，分组列最多含 80 个不同类别。导入后请确认字段类型，系统不会自动填补缺失或删除重复记录。</p></div></div>`
  if(site){
    $('#demo').parentElement.innerHTML='<a class="btn primary" href="./data/retail.csv" download>下载模拟数据</a>'
-   $('.card p').textContent='演示数据由 Python 程序生成，覆盖 60 个月、5 个区域、3 个渠道和 4 个品类。完整本地版可导入 CSV 和 Excel。'
+   $('.card p').textContent='演示数据由 Python 程序生成，覆盖 60 个月、5 个区域、3 个渠道和 4 个品类。点击“启用实时分析”即可导入自己的 CSV 或 Excel。'
    return
  }
  $('#upload').onclick=()=>$('#file').click()
@@ -185,7 +194,7 @@ async function lab(v){
 function showLab(){
  const {report:b,job:j}=bench
  $('#page').innerHTML=`<div class="between sectionTitle"><div class="row"><h1>评测实验室</h1><select id="suite" aria-label="测试集" ${j.running?'disabled':''}><option value="">零售 · 开发集</option><option value="/transfer" ${suite?'selected':''}>用电 · 迁移测试</option></select></div><button class="btn primary" id="rerun" ${j.running?'disabled':''}>${j.running?'评测中 '+j.done+' / '+j.count:'重新运行评测'}</button></div>
- <p class="sectionTitle">${suite?'模拟用电表 · 在开发集之后另拟问题，保持规划逻辑不变':'模拟零售表'} · ${b?b.n+' 道自拟题 · 最近运行 '+esc(b.when.replace('T',' ')):'尚无结果'} ${esc(j.error)}</p>`
+ <p class="sectionTitle">${suite?'模拟用电表 · 在开发集之后另拟问题，保持规划逻辑不变':'模拟零售表'} · ${b?b.n+' 道自拟题 · '+(b.live?'本次浏览器运行 ':'已保存的评测 ')+esc(b.when.replace('T',' ')):'尚无结果'} ${esc(j.error)}</p>`
  if(b){
  const g=b.groups.find(x=>x.mode===chosen)
  const rows=g.rows.filter(r=>filter==='all'||!r.ok)
@@ -204,6 +213,7 @@ function showLab(){
    $('#rerun').outerHTML='<a class="btn" href="./data/'+(suite?'transfer':'benchmark')+'.json" download>下载评测记录</a>'
    return
  }
+ if(live&&!live.ready){$('#rerun').textContent='加载 Qwen3 后重跑';$('#rerun').onclick=live.open;return}
  $('#rerun').onclick=async()=>{try{bench.job=await api('evaluate'+suite,{});showLab()}catch(e){notify(e.message)}}
 }
 async function switchData(file){
@@ -225,8 +235,8 @@ document.addEventListener('click',e=>{
  if(d.q)ask(d.q)
  if(d.index!==undefined&&!busy){current=historyList[+d.index];previous=current.plan.op==='reject'?null:current.plan;draw(0)}
 })
-if(!site)$('#file').onchange=e=>{const f=e.target.files[0];if(f)switchData(f);e.target.value=''}
-if(!site)$('#pick').onclick=()=>$('#file').click()
+$('#file').onchange=e=>{const f=e.target.files[0];if(f)switchData(f);e.target.value=''}
+$('#pick').onclick=()=>$('#file').click()
 $('#print').onclick=()=>window.print()
 window.addEventListener('resize',()=>{if($('#plot'))chart(current)})
 async function boot(){

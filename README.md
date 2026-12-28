@@ -14,9 +14,30 @@ DataPilot is a local, Chinese-first analysis workbench with a small English ques
 
 Try **Rank sales by region**, then **What about profit?** Or use the dropdowns to explore different filters and forecast horizons. In the evaluation lab, switch from retail to energy and inspect the failed cases for each planner.
 
-The GitHub Pages version uses browser rules to look up 553 analyses precomputed with the Python engine. SQL, validation metrics and Qwen3 benchmark snapshots come from offline runs. The public site does not upload files or run an LLM. Use the local version for live inference, new data and rerunning evaluations.
+The public site opens in a lightweight preview with 553 precomputed analyses. Select **启用实时分析** in the header to run the actual engine on your own device. The preview stays available even on devices that cannot run the larger models.
 
-Regenerate the catalogue with `python build_demo.py` and verify all routes with `node --test tests/demo.test.cjs`. Serve the tracked files over HTTP to preview the static site. Keep model weights, logs and private datasets out of the web root.
+| Browser mode | How to start | Execution |
+|---|---|---|
+| Quick preview | Open the site | Browser lookup over simulated retail data, saved evaluation runs |
+| Python | 启动实时计算 | Pyodide, SQLite, pandas and scikit-learn run in a worker. Upload CSV/XLSX, ask questions and backtest. About 44 MB on first use. |
+| Qwen3 + Python | 加载 Qwen3 or 选择本机模型 | Same Python engine with live constrained inference via wllama. Rerun either evaluation suite. About 650 MB extra or select a matching local GGUF. |
+
+Use a recent desktop Chrome or Edge with adequate free memory. The model is fetched in ranges from the official Qwen Hugging Face repository, cached when supported, and verified against a pinned SHA-256 digest before loading. If downloads are unavailable, choose the original Qwen3-0.6B-Q8_0.gguf file. Questions and tables stay within the tab. Loading the site and downloading dependencies still makes network requests. A refresh clears the table, history and live scores, while downloaded model parts may remain in site storage. Use your browser’s site-data controls to clear them.
+
+The browser and desktop implementations share the Python planner and analysis engine. WebAssembly uses a different llama.cpp build, grammar, numeric libraries and single-threaded CPU inference. Results and timings can differ. The evaluation lab labels saved runs separately from browser reruns. On a local Chrome run with the same energy questions the browser matched 13/18 with rules, 8/18 with Qwen3 and 15/18 with the hybrid planner.
+
+### Reproduce the web build
+
+Regenerate the optional preview with `python build_demo.py` and verify all routes with `node --test tests/demo.test.cjs`. Pages serves the separate [gh-pages branch](https://github.com/ShuoqiBao/datapilot-ai/tree/gh-pages). In a fresh checkout with Python dependencies installed, use the commands below. The build verifies runtime hashes and copies an explicit list of public inputs. Never serve the full desktop project directory.
+
+```sh
+git fetch origin gh-pages
+git worktree add --detach runtime/site origin/gh-pages
+python build_pages.py
+python -m http.server --bind 127.0.0.1 --directory runtime/site 8000
+```
+
+See [browser runtime sources and licenses](https://github.com/ShuoqiBao/datapilot-ai/blob/gh-pages/vendor/NOTICE.md). The repository contains no model weights or API credentials.
 
 ## Local setup
 
@@ -65,6 +86,6 @@ The hybrid result combines multiple interventions. Separate ablations would be n
 
 Run `python demo.py` to regenerate the sample. Use the lab to select a suite and rerun it. Alternatively stop the service first, then run `python benchmark.py` and `python benchmark.py --transfer` sequentially. The tests cover Excel and CSV parsing, quoted names, numerical mismatch detection, known aggregations, gaps, future-target leakage, execution checks and benchmark consistency.
 
-This single-user development server binds to loopback. Tables are processed in memory, with up to six browser sessions cached until eviction or exit. The browser keeps recent analyses in page memory. A separate local llama.cpp process receives question text and column names and can write diagnostic logs under `runtime/`. Use public or synthetic data for demonstrations. User-generated exports remain on the local device. No cloud inference, external analytics or public deployment is configured.
+This single-user development server binds to loopback. Tables are processed in memory, with up to six browser sessions cached until eviction or exit. The browser keeps recent analyses in page memory. A separate local llama.cpp process receives question text and column names and can write diagnostic logs under `runtime/`. Use public or synthetic data for demonstrations. User-generated exports remain on the local device. The desktop server stays local. The independent Pages site performs inference in the browser without exposing this server.
 
 This is an AI-assisted portfolio prototype. Its generated data and internal evaluations should be described as such.

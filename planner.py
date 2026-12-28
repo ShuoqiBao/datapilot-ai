@@ -1,7 +1,11 @@
 """Three comparable planners, all limited to a closed set of read-only operations."""
 import re,json
 from sklearn.feature_extraction.text import TfidfVectorizer
-from local_model import model
+import sys
+if sys.platform == 'emscripten':
+    from browser_model import model
+else:
+    from local_model import model
 
 TITLES=dict(forecast='预测',change='变动拆解',anomaly='异常检测',trend='趋势',rank='分组排名',quality='质量检查',total='合计',average='平均值',reject='暂不支持')
 RULES=[
